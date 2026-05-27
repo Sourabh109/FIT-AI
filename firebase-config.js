@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDjHyskaaV-ic8zCrhbXdx0nILCjrKez7A",
-  authDomain: "fitai-app-85872.firebaseapp.com",
-  projectId: "fitai-app-85872",
-  storageBucket: "fitai-app-85872.firebasestorage.app",
-  messagingSenderId: "65190553119",
-  appId: "1:65190553119:web:ff7a6250fa1adea835d72a"
+  apiKey: "AIzaSyBPtMiBIErbdXGZvu7G6sKoGtUS4Bq7uwY",
+  authDomain: "fit-ai-coach-d867d.firebaseapp.com",
+  projectId: "fit-ai-coach-d867d",
+  storageBucket: "fit-ai-coach-d867d.firebasestorage.app",
+  messagingSenderId: "35958895968",
+  appId: "1:35958895968:web:3187f69d9be9b329859a05"
 };
 
 // Initialize Firebase
