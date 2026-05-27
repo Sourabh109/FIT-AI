@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitAI — Your Intelligent Gym &amp; Fitness Assistant</title>
+  <meta name="description" content="FitAI is your AI-powered personal gym and fitness assistant. Get AI workout plans, diet coaching, habit tracking, and performance analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== SIDEBAR NAV ========== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-text">FitAI</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="trainer" id="nav-trainer">
+      <span class="nav-icon">🤖</span><span class="nav-label">AI Trainer</span>
+    </a>
+    <a href="#" class="nav-item" data-section="workout" id="nav-workout">
+      <span class="nav-icon">💪</span><span class="nav-label">Workout Planner</span>
+    </a>
+    <a href="#" class="nav-item" data-section="diet" id="nav-diet">
+      <span class="nav-icon">🥗</span><span class="nav-label">Diet Coach</span>
+    </a>
+    <a href="#" class="nav-item" data-section="habits" id="nav-habits">
+      <span class="nav-icon">🔥</span><span class="nav-label">Habit Tracker</span>
+    </a>
+    <a href="#" class="nav-item" data-section="performance" id="nav-performance">
+      <span class="nav-icon">📊</span><span class="nav-label">Performance</span>
+    </a>
+    <a href="#" class="nav-item" data-section="gym" id="nav-gym">
+      <span class="nav-icon">🏋️</span><span class="nav-label">Gym Finder</span>
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <!-- Dynamically filled by auth.js -->
+    <div class="user-avatar-wrap">
+      <img id="sidebarUserPhoto" class="user-photo" src="" alt="Profile" style="display:none" />
+      <div id="sidebarUserInitials" class="user-avatar">??</div>
+    </div>
+    <div class="user-info">
+      <div class="user-name" id="sidebarUserName">Loading...</div>
+      <div class="user-level">Pro Athlete 🥇</div>
+    </div>
+    <button class="logout-btn" id="logoutBtn" title="Sign Out">⏻</button>
+  </div>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-actions">
+      <div class="streak-badge" title="Current Streak">🔥 12 Days</div>
+      <button class="notif-btn" id="notifBtn" aria-label="Send Email Notification" title="Email me my weekly report">📧</button>
+      <div class="topbar-user-mini">
+        <img id="topbarUserPhoto" class="topbar-photo" src="" alt="" style="display:none" />
+        <div id="topbarUserInitials" class="topbar-initials">??</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ DASHBOARD SECTION ============ -->
+  <section class="section active" id="section-dashboard">
+    <!-- Hero -->
+    <div class="dashboard-hero">
+      <img src="fitness_hero_banner.png" alt="FitAI Hero" class="hero-bg" onerror="this.style.display='none'" />
+      <div class="hero-content">
+        <div class="hero-greeting" id="heroGreeting">Good Day 👋</div>
+        <h1 class="hero-title">Ready to <span class="gradient-text">Crush</span> Today's Goals?</h1>
+        <p class="hero-sub">Your AI trainer has a personalised plan waiting. Let's go!</p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" id="startWorkoutBtn">▶ Start Today's Workout</button>
+          <button class="btn-ghost" id="askAiBtn">🤖 Ask AI Trainer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-card" style="--accent:#6c63ff">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value" id="calsCount">0</div>
+        <div class="stat-label">Calories Burned</div>
+        <div class="stat-change positive">↑ 18% this week</div>
+      </div>
+      <div class="stat-card" style="--accent:#00d2ff">
+        <div class="stat-icon">💪</div>
+        <div class="stat-value" id="workoutCount">0</div>
+        <div class="stat-label">Workouts Done</div>
+        <div class="stat-change positive">↑ 4 this week</div>
+      </div>
+      <div class="stat-card" style="--accent:#ff6b6b">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-value" id="heartRate">0</div>
+        <div class="stat-label">Avg Heart Rate</div>
+        <div class="stat-change">BPM today</div>
+      </div>
+      <div class="stat-card" style="--accent:#ffd700">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value" id="strengthScore">0</div>
+        <div class="stat-label">Performance Score</div>
+        <div class="stat-change positive">↑ 7pts gained</div>
+      </div>
+    </div>
+
+    <!-- Progress & Today's Plan -->
+    <div class="dashboard-grid">
+      <div class="card today-plan">
+        <div class="card-header">
+          <h2>📋 Today's AI Plan</h2>
+          <span class="badge badge-blue">Auto-Generated</span>
+        </div>
+        <div class="today-exercises" id="todayExercises"></div>
+        <div class="plan-footer">
+          <div class="plan-meta">⏱ 55 min &nbsp;|&nbsp; 🔥 420 kcal &nbsp;|&nbsp; 💪 Intermediate</div>
+          <button class="btn-primary btn-sm" onclick="navigateTo('workout')">View Full Plan →</button>
+        </div>
+      </div>
+
+      <div class="card weekly-progress">
+        <div class="card-header">
+          <h2>📈 Weekly Progress</h2>
+          <span class="badge badge-green">On Track</span>
+        </div>
+        <canvas id="progressChart" width="300" height="200"></canvas>
+        <div class="progress-labels">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+      </div>
+
+      <div class="card ai-insights">
+        <div class="card-header">
+          <h2>🧠 AI Insights</h2>
+        </div>
+        <div class="insights-list" id="insightsList"></div>
+      </div>
+
+      <div class="card body-metrics">
+        <div class="card-header">
+          <h2>📏 Body Metrics</h2>
+          <button class="btn-ghost btn-sm" onclick="openMetricsModal()">Update</button>
+        </div>
+        <div class="metrics-rings" id="metricsRings"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI TRAINER SECTION ============ -->
+  <section class="section" id="section-trainer">
+    <div class="section-hero trainer-hero">
+      <img src="ai_trainer_avatar.png" alt="AI Trainer" class="trainer-avatar-img" onerror="this.style.display='none'" />
+      <div class="trainer-hero-text">
+        <h1>Meet <span class="gradient-text">ARIA</span></h1>
+        <p>Your AI-Powered Personal Trainer &amp; Wellness Coach</p>
+        <div class="trainer-badges">
+          <span class="tbadge">🧠 AI-Powered</span>
+          <span class="tbadge">📊 Data-Driven</span>
+          <span class="tbadge">🎯 Goal-Focused</span>
+          <span class="tbadge">⚡ Real-Time</span>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-grid">
+      <div class="chat-container card">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-name">ARIA — AI Trainer</div>
+            <div class="chat-status"><span class="online-dot"></span> Online &amp; Ready</div>
+          </div>
+          <button class="btn-ghost btn-sm" id="clearChatBtn">Clear</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-suggestions" id="chatSuggestions"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Ask ARIA anything about fitness..." />
+          <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+      </div>
+      <div class="trainer-capabilities card">
+        <h2 class="card-title">🎯 What ARIA Can Do</h2>
+        <div class="capability-list" id="capabilityList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKOUT PLANNER SECTION ============ -->
+  <section class="section" id="section-workout">
+    <div class="section-title-row">
+      <h1>💪 AI Workout Planner</h1>
+      <button class="btn-primary" id="generatePlanBtn">⚡ Generate New Plan</button>
+    </div>
+    <div class="workout-filters" id="workoutFilters"></div>
+    <div class="workout-grid" id="workoutGrid"></div>
+    <div class="workout-detail-panel card" id="workoutDetail" style="display:none"></div>
+  </section>
+
+  <!-- ============ DIET COACH SECTION ============ -->
+  <section class="section" id="section-diet">
+    <div class="section-title-row">
+      <h1>🥗 AI Diet &amp; Nutrition Coach</h1>
+      <button class="btn-primary" id="generateDietBtn">🍽 Generate Meal Plan</button>
+    </div>
+    <div class="diet-overview" id="dietOverview"></div>
+    <div class="meals-grid" id="mealsGrid"></div>
+    <div class="nutrition-tracker card" id="nutritionTracker"></div>
+  </section>
+
+  <!-- ============ HABIT TRACKER SECTION ============ -->
+  <section class="section" id="section-habits">
+    <div class="section-title-row">
+      <h1>🔥 Fitness Habit Tracker</h1>
+      <button class="btn-primary" id="addHabitBtn">+ Add Habit</button>
+    </div>
+    <div class="habit-streak-banner" id="habitStreakBanner"></div>
+    <div class="habits-grid" id="habitsGrid"></div>
+    <div class="habit-heatmap card">
+      <h2>📅 Activity Heatmap — Last 12 Weeks</h2>
+      <div class="heatmap-container" id="heatmapContainer"></div>
+    </div>
+  </section>
+
+  <!-- ============ PERFORMANCE SECTION ============ -->
+  <section class="section" id="section-performance">
+    <div class="section-title-row">
+      <h1>📊 Performance Analyzer</h1>
+      <span class="badge badge-purple">AI-Powered Analysis</span>
+    </div>
+    <div class="performance-score-banner" id="perfScoreBanner"></div>
+    <div class="performance-grid" id="performanceGrid"></div>
+    <div class="performance-charts" id="performanceCharts"></div>
+  </section>
+
+  <!-- ============ GYM FINDER SECTION ============ -->
+  <section class="section" id="section-gym">
+    <div class="section-title-row">
+      <h1>🏋️ AI Gym Recommender</h1>
+      <div class="search-bar-row">
+        <input type="text" id="gymSearch" placeholder="Search city, area..." class="search-input" />
+        <button class="btn-primary" onclick="searchGyms()">🔍 Search</button>
+      </div>
+    </div>
+    <div class="gym-filters" id="gymFilters"></div>
+    <div class="gym-grid" id="gymGrid"></div>
+  </section>
+
+</main>
+
+<!-- ========== MODALS ========== -->
+<div class="modal-overlay" id="modalOverlay"></div>
+
+<div class="modal" id="workoutStartModal" style="display:none">
+  <div class="modal-header">
+    <h2>🏋️ Starting Workout</h2>
+    <button class="modal-close" onclick="closeModal('workoutStartModal')">✕</button>
+  </div>
+  <div class="modal-body" id="workoutModalBody"></div>
+</div>
+
+<div class="modal" id="metricsModal" style="display:none">
+  <div class="modal-header">
+    <h2>📏 Update Body Metrics</h2>
+    <button class="modal-close" onclick="closeModal('metricsModal')">✕</button>
+  </div>
+  <div class="modal-body" id="metricsModalBody"></div>
+</div>
+
+<div class="modal" id="habitModal" style="display:none">
+  <div class="modal-header">
+    <h2>➕ Add New Habit</h2>
+    <button class="modal-close" onclick="closeModal('habitModal')">✕</button>
+  </div>
+  <div class="modal-body" id="habitModalBody"></div>
+</div>
+
+<!-- Notification Panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <h3>📧 Email Notifications</h3>
+    <button onclick="document.getElementById('notifPanel').classList.remove('open')">✕</button>
+  </div>
+  <div class="notif-panel-body">
+    <p class="notif-desc">Send a fitness update to your registered email address.</p>
+    <div class="notif-user-email" id="notifUserEmail">—</div>
+    <div class="notif-options">
+      <button class="notif-option-btn" onclick="sendNotifEmail('weekly')">📊 Send Weekly Report</button>
+      <button class="notif-option-btn" onclick="sendNotifEmail('workout')">💪 Send Today's Workout Plan</button>
+      <button class="notif-option-btn" onclick="sendNotifEmail('diet')">🥗 Send Meal Plan</button>
+      <button class="notif-option-btn" onclick="sendNotifEmail('streak')">🔥 Send Streak Update</button>
+    </div>
+    <div class="notif-status" id="notifStatus"></div>
+  </div>
+</div>
+
+<!-- Floating AI Button -->
+<button class="fab" id="fabBtn" title="Quick AI Chat" onclick="navigateTo('trainer')">🤖</button>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">AI is thinking...</div>
+</div>
+
+<!-- Firebase & EmailJS SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitAI — Login with Google</title>
+  <meta name="description" content="Login to FitAI — Your AI-powered personal gym and fitness assistant. Sign in with Google to get started." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #6c63ff;
+      --purple-light: #9b8fff;
+      --blue: #00d2ff;
+      --green: #00e676;
+      --bg: #080a12;
+      --card: #111827;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0f4ff;
+      --muted: #8895b3;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ---- LEFT PANEL ---- */
+    .left-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #0d1120 0%, #080a12 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      top: -150px; left: -150px;
+    }
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,210,255,0.1) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 60px; position: relative; z-index: 1;
+    }
+    .brand-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 30px rgba(108,99,255,0.5);
+    }
+    .brand-name {
+      font-size: 28px; font-weight: 800;
+      background: linear-gradient(135deg, var(--purple-light), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .left-tagline {
+      position: relative; z-index: 1;
+    }
+    .left-tagline h1 {
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .left-tagline h1 span {
+      background: linear-gradient(135deg, var(--purple-light), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .left-tagline p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    .feature-list {
+      display: flex; flex-direction: column; gap: 16px;
+      position: relative; z-index: 1;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+    }
+    .feature-item:hover { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.08); }
+    .feature-icon { font-size: 22px; width: 36px; text-align: center; }
+    .feature-text { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .feature-text strong { color: var(--text); display: block; font-size: 15px; margin-bottom: 2px; }
+
+    /* ---- RIGHT PANEL ---- */
+    .right-panel {
+      width: min(480px, 45%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: rgba(255,255,255,0.02);
+      border-left: 1px solid var(--border);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .login-title {
+      font-size: 28px; font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .login-sub {
+      font-size: 15px; color: var(--muted);
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* Avatar orbit animation */
+    .avatar-orbit {
+      width: 120px; height: 120px;
+      margin: 0 auto 32px;
+      position: relative;
+    }
+    .orbit-center {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 40px rgba(108,99,255,0.6);
+      animation: pulse-center 3s ease-in-out infinite;
+    }
+    @keyframes pulse-center {
+      0%,100% { box-shadow: 0 0 40px rgba(108,99,255,0.6); }
+      50% { box-shadow: 0 0 60px rgba(0,210,255,0.8); }
+    }
+    .orbit-ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(108,99,255,0.3);
+      animation: orbit-spin 8s linear infinite;
+    }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    .orbit-dot {
+      position: absolute; top: 2px; left: 50%;
+      transform: translateX(-50%);
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 10px var(--blue);
+    }
+
+    /* Google Sign-in Button */
+    .google-btn {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 16px 24px;
+      background: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px; font-weight: 600;
+      color: #1a1a2e;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .google-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(0,210,255,0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .google-btn:hover::before { opacity: 1; }
+    .google-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .google-btn:active { transform: translateY(0); }
+    .google-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .google-logo {
+      width: 24px; height: 24px; flex-shrink: 0;
+    }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0; color: var(--muted); font-size: 13px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .privacy-note strong { color: var(--green); }
+
+    /* Loading state */
+    .login-loading {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+    .login-spinner {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 3px solid rgba(108,99,255,0.2);
+      border-top-color: var(--purple);
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .login-loading-text { font-size: 15px; color: var(--muted); }
+
+    /* Error state */
+    .error-msg {
+      display: none;
+      background: rgba(255,107,107,0.1);
+      border: 1px solid rgba(255,107,107,0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #ff6b6b;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* Terms */
+    .terms-text {
+      font-size: 12px; color: var(--muted);
+      text-align: center; margin-top: 20px; line-height: 1.6;
+    }
+    .terms-text a { color: var(--purple-light); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .left-panel { display: none; }
+      .right-panel { width: 100%; border-left: none; }
+      body { overflow: auto; }
+    }
+
+    /* Stats ticker at bottom */
+    .stats-ticker {
+      position: absolute; bottom: 30px; left: 60px;
+      display: flex; gap: 24px; z-index: 1;
+    }
+    .tick-stat { text-align: center; }
+    .tick-val { font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, var(--purple-light), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .tick-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="brand">
+    <div class="brand-icon">⚡</div>
+    <div class="brand-name">FitAI</div>
+  </div>
+
+  <div class="left-tagline">
+    <h1>Your <span>AI Fitness</span><br/>Coach Awaits</h1>
+    <p>Join thousands of athletes using AI-powered workout plans, diet coaching, and real-time performance tracking to reach their peak.</p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-text">
+          <strong>ARIA — Personal AI Trainer</strong>
+          Chat with your AI coach anytime, get instant plans & motivation
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-text">
+          <strong>Real-Time Performance Tracking</strong>
+          Monitor strength, cardio, body metrics & weekly progress
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📧</div>
+        <div class="feature-text">
+          <strong>Smart Email Notifications</strong>
+          Get workout reminders, streak alerts & weekly reports to your inbox
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-text">
+          <strong>Secure Google Sign-In</strong>
+          Your data is private, encrypted & synced across all devices
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-ticker">
+    <div class="tick-stat">
+      <div class="tick-val">50K+</div>
+      <div class="tick-lbl">Active Users</div>
+    </div>
+    <div class="tick-stat">
+      <div class="tick-val">2M+</div>
+      <div class="tick-lbl">Workouts Done</div>
+    </div>
+    <div class="tick-stat">
+      <div class="tick-val">98%</div>
+      <div class="tick-lbl">Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="login-card">
+
+    <div class="avatar-orbit">
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-center">⚡</div>
+    </div>
+
+    <h1 class="login-title">Welcome to FitAI</h1>
+    <p class="login-sub">Sign in with your Google account to access your personalised AI fitness dashboard.</p>
+
+    <div class="error-msg" id="errorMsg">❌ Sign-in failed. Please try again.</div>
+
+    <div id="loginForm">
+      <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
+        <svg class="google-logo" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="divider">or</div>
+
+      <div class="privacy-note">
+        🔒 <strong>100% Secure</strong> — We only access your name, email & profile photo.<br/>
+        No passwords stored. Powered by Google OAuth 2.0.
+      </div>
+    </div>
+
+    <div class="login-loading" id="loginLoading">
+      <div class="login-spinner"></div>
+      <div class="login-loading-text" id="loadingText">Signing you in with Google...</div>
+    </div>
+
+    <p class="terms-text">
+      By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      Your data is never sold or shared.
+    </p>
+  </div>
+</div>
+
+<!-- Firebase v9 compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  // Check if already logged in → redirect to dashboard
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      window.location.href = 'index.html';
+    }
+  });
+
+  function signInWithGoogle() {
+    const btn = document.getElementById('googleSignInBtn');
+    const form = document.getElementById('loginForm');
+    const loading = document.getElementById('loginLoading');
+    const errorMsg = document.getElementById('errorMsg');
+
+    btn.disabled = true;
+    errorMsg.style.display = 'none';
+    form.style.opacity = '0.5';
+    loading.style.display = 'block';
+
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.addScope('email');
+    provider.addScope('profile');
+
+    firebase.auth().signInWithPopup(provider)
+      .then(result => {
+        const user = result.user;
+        document.getElementById('loadingText').textContent = `Welcome, ${user.displayName.split(' ')[0]}! Setting up your dashboard...`;
+
+        // Save user profile to localStorage for immediate use
+        localStorage.setItem('fitai_user', JSON.stringify({
+          uid: user.uid,
+          name: user.displayName,
+          email: user.email,
+          photo: user.photoURL,
+          firstName: user.displayName.split(' ')[0]
+        }));
+
+        // Send welcome email via EmailJS (if first login)
+        const isNew = result.additionalUserInfo?.isNewUser;
+        if (isNew) {
+          sendWelcomeEmail(user.displayName, user.email);
+        }
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      })
+      .catch(err => {
+        console.error(err);
+        loading.style.display = 'none';
+        form.style.opacity = '1';
+        btn.disabled = false;
+        errorMsg.textContent = err.code === 'auth/popup-closed-by-user'
+          ? '⚠️ Sign-in popup was closed. Please try again.'
+          : '❌ Sign-in failed: ' + err.message;
+        errorMsg.style.display = 'block';
+      });
+  }
+
+  function sendWelcomeEmail(name, email) {
+    // EmailJS — sends welcome email to new users
+    if (typeof emailjs !== 'undefined') {
+      emailjs.send('fitai_service', 'fitai_welcome', {
+        to_name: name,
+        to_email: email,
+        app_name: 'FitAI',
+        login_link: window.location.origin + '/FitAI/index.html'
+      });
+    }
+  }
+</script>
+</body>
+</html>
